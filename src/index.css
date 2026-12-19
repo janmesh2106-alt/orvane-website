@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-obsidian: #0b0b0b;
+  --color-charcoal: #151515;
+  --color-abyss: #050505;
+  --color-chalk: #f5f5f5;
+  --color-ash: #a5a5a5;
+  --color-vermilion: #ef4937;
+  --color-hairline: #292929;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #0b0b0b;
+    color: #f5f5f5;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #0b0b0b;
+    color: #f5f5f5;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #ef4937;
+    outline-offset: 3px;
+  }
+}
+
+/* Signature ORVANE V-motif draw animation */
+@keyframes drawVPath {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0.2;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes revealLift {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flowDash {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes signalTravel {
+  0% {
+    transform: translateX(-10%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(110%);
+    opacity: 0;
+  }
+}
+
+.animate-draw-v {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: drawVPath 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-draw-v-delayed {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: drawVPath 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.16s forwards;
+}
+
+.animate-reveal {
+  animation: revealLift 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-flow-dash {
+  stroke-dasharray: 6 8;
+  animation: flowDash 1.4s linear infinite;
+}
+
+.animate-signal-travel {
+  animation: signalTravel 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Custom hairline architectural scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #292929;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f3f;
+}
+
+/* Respect reduced motion preferences completely */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-draw-v,
+  .animate-draw-v-delayed,
+  .animate-reveal,
+  .animate-flow-dash,
+  .animate-signal-travel {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

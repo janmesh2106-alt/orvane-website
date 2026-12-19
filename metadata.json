@@ -1,0 +1,6 @@
+{
+  "name": "ORVANE",
+  "description": "ORVANE is a founder-led AI workflow and business intelligence consultancy designing intelligent workflows, AI agents, and connected systems.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
